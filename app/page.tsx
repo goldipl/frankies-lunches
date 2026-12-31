@@ -13,6 +13,9 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import burgerPhoto from "@/assets/images/burger.jpg";
+import restaurantPhoto from "@/assets/images/restaurant.jpg";
+import tablePhoto from "@/assets/images/table.jpg";
 import { AddToBag } from "@/components/AddToBag";
 import { Hero } from "@/components/Hero";
 import { Logo } from "@/components/Logo";
@@ -91,7 +94,7 @@ export default function Home() {
             </ul>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-96">
               <Image
-                src="/images/restaurant.jpg"
+                src={restaurantPhoto}
                 alt="Dining room with red leather chairs and an open kitchen"
                 fill
                 sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
@@ -100,7 +103,7 @@ export default function Home() {
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-96">
               <Image
-                src="/images/burger.jpg"
+                src={burgerPhoto}
                 alt="Cheeseburger with pickles, tomato and lettuce"
                 fill
                 sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
@@ -193,7 +196,7 @@ export default function Home() {
             </div>
             <div className="relative min-h-80">
               <Image
-                src="/images/table.jpg"
+                src={tablePhoto}
                 alt="Friends sharing burgers and fries around a table, seen from above"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"

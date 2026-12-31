@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+// Set by the GitHub Pages workflow. The site is served from a subfolder there,
+// as plain files with no Next.js server behind them.
+const pagesBasePath = process.env.PAGES_BASE_PATH;
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(pagesBasePath !== undefined && {
+    output: "export",
+    basePath: pagesBasePath,
+    images: { unoptimized: true },
+  }),
   turbopack: {
     rules: {
       "*.css": {

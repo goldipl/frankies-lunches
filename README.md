@@ -2,6 +2,8 @@
 
 Landing page for a fictional lunch spot, built with Next.js, TypeScript and Tailwind CSS around an interactive 3D lunch box. Drag the box to turn it, click it to lift the lid and see what's inside.
 
+**[Live demo](https://goldipl.github.io/frankies-lunches/)**
+
 ![Hero with the closed 3D lunch box](docs/screenshots/hero.jpg)
 
 ## Contents
@@ -102,6 +104,12 @@ Then open <http://localhost:3000>.
 
 No environment variables are required.
 
+### Deployment
+
+Every push to `master` builds a static version and publishes it to [GitHub Pages](https://goldipl.github.io/frankies-lunches/) through `.github/workflows/nextjs.yml`.
+
+The site lives in a subfolder there, so import images from `assets/images` instead of typing their paths. Next.js then adds the subfolder for you.
+
 **Fonts fail to download with a certificate error?** Some networks and antivirus tools use their own certificates, which Node.js doesn't trust by default. Tell it to use the system ones:
 
 ```powershell
@@ -133,7 +141,7 @@ lib/
   boxGeometry.ts      Tray, lid and sleeve geometry
   sleeveArt.ts        Sleeve artwork, including the burger mascot
   data.ts             Dishes, prices and locations
-public/images/        Photos used on the page
+assets/images/        Photos used on the page
 docs/screenshots/     Images in this README
 ```
 

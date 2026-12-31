@@ -1,9 +1,17 @@
+import type { StaticImageData } from "next/image";
+import clubSandwich from "@/assets/images/club-sandwich.jpg";
+import doubleBurger from "@/assets/images/double-burger.jpg";
+import gardenSalad from "@/assets/images/garden-salad.jpg";
+import salmonBowl from "@/assets/images/salmon-bowl.jpg";
+import steakPlate from "@/assets/images/steak-plate.jpg";
+import toastie from "@/assets/images/toastie.jpg";
+
 export type Dish = {
   id: string;
   name: string;
   description: string;
   price: number;
-  image: string;
+  image: StaticImageData;
   alt: string;
 };
 
@@ -13,7 +21,7 @@ export const dishes: Dish[] = [
     name: "Turkey Club",
     description: "Smoked turkey, cheddar, tomato and crisp lettuce on seeded rye.",
     price: 9.5,
-    image: "/images/club-sandwich.jpg",
+    image: clubSandwich,
     alt: "Stacked turkey sandwich on seeded bread",
   },
   {
@@ -21,7 +29,7 @@ export const dishes: Dish[] = [
     name: "Salmon Bowl",
     description: "Roasted salmon, egg, sweetcorn, cucumber and red cabbage.",
     price: 12.5,
-    image: "/images/salmon-bowl.jpg",
+    image: salmonBowl,
     alt: "Bowl with salmon, egg and chopped vegetables",
   },
   {
@@ -29,7 +37,7 @@ export const dishes: Dish[] = [
     name: "The Two-Hander",
     description: "Pair of chargrilled patties in floury buns with tomato and greens.",
     price: 11,
-    image: "/images/double-burger.jpg",
+    image: doubleBurger,
     alt: "Two burgers held together with skewers",
   },
   {
@@ -37,7 +45,7 @@ export const dishes: Dish[] = [
     name: "Corner Toastie",
     description: "Pressed till it crunches. Three dips on the side, no extra charge.",
     price: 8,
-    image: "/images/toastie.jpg",
+    image: toastie,
     alt: "Grilled toasted sandwich with three dips",
   },
   {
@@ -45,7 +53,7 @@ export const dishes: Dish[] = [
     name: "Walnut Greens",
     description: "Leaves, feta, olives, carrot and red onion with toasted walnuts.",
     price: 9,
-    image: "/images/garden-salad.jpg",
+    image: gardenSalad,
     alt: "Green salad with feta, olives and walnuts",
   },
   {
@@ -53,7 +61,7 @@ export const dishes: Dish[] = [
     name: "Chili Beef Plate",
     description: "Sliced rare beef, pickled onion, lettuce and a sharp chili dressing.",
     price: 14,
-    image: "/images/steak-plate.jpg",
+    image: steakPlate,
     alt: "Sliced beef with chili and red onion",
   },
 ];
