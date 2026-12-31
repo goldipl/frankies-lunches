@@ -89,9 +89,9 @@ function Fries() {
   const fries = useMemo(() => {
     const rand = seeded(29);
     return Array.from({ length: 44 }, (_, i) => ({
-      pos: [0.98 + (rand() - 0.5) * 0.95, -0.7 + (i / 44) * 0.75, -0.6 + (rand() - 0.5) * 0.7] as const,
+      pos: [0.95 + (rand() - 0.5) * 0.5, -0.7 + (i / 44) * 0.75, -0.57 + (rand() - 0.5) * 0.4] as const,
       rot: [(rand() - 0.5) * 0.5, rand() * Math.PI, (rand() - 0.5) * 0.6] as const,
-      len: 0.65 + rand() * 0.35,
+      len: 0.5 + rand() * 0.3,
       color: ["#f9c64a", "#f3b431", "#ffd569"][i % 3],
     }));
   }, []);
