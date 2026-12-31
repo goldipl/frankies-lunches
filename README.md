@@ -27,13 +27,17 @@ Landing page for a fictional lunch spot, built with Next.js, TypeScript and Tail
 
 ![Hero with the box open, showing a burger, fries and salad](docs/screenshots/box-open.jpg)
 
-**About**
-
-![About section with features and photos](docs/screenshots/about.jpg)
-
 **Menu**
 
-![Menu section with dish photos and prices](docs/screenshots/menu.jpg)
+![Menu list with the chosen dish's photo beside it](docs/screenshots/menu.jpg)
+
+**Our day**
+
+![Timeline from the bread delivery to selling out](docs/screenshots/day.jpg)
+
+**Team orders**
+
+![Slider for the number of people, with a box for each](docs/screenshots/teams.jpg)
 
 **Bag**
 
@@ -59,11 +63,11 @@ Landing page for a fictional lunch spot, built with Next.js, TypeScript and Tail
 
 | Section | What's in it |
 | --- | --- |
-| Hero | Navigation, headline, 3D box and an oversized "Lunch Break" |
-| About | Short intro, three selling points, two photos and delivery services |
-| Promises | Red band with four short points |
-| Menu | Six dishes with photos, descriptions, prices and an add button |
-| Locations | Three kitchens with addresses and opening hours |
+| Hero | Full-width headline with the 3D box on a plate. Opening the box shows what's inside and lets you add it to the bag |
+| Menu | Six dishes as a list. The chosen one expands and shows its photo |
+| Our day | Four times of day, from the bread delivery to selling out |
+| Teams | Slider for 4 to 40 people, with a starting price |
+| Kitchens | Three locations with addresses, opening hours and delivery services |
 | Footer | Phone number and email address |
 
 ### Bag
@@ -131,7 +135,9 @@ app/
   globals.css         Theme colours and base styles
 components/
   Header.tsx          Navigation, mobile menu and bag button
-  Hero.tsx            Headline, 3D box and the open/close button
+  Hero.tsx            Headline, 3D box and its contents
+  MenuPicker.tsx      Dish list and photos
+  TeamOrder.tsx       Team size slider and price
   LunchBoxScene.tsx   Canvas, lighting, dragging and lid animation
   LunchBoxFood.tsx    Burger, fries, salad and dividers
   BagProvider.tsx     Bag state and drawer
@@ -166,7 +172,7 @@ The box is generated in code, so there are no model, texture or HDR files to dow
 | Cream | `#fbf4e8` | `cream` |
 | Ink | `#1e1311` | `ink` |
 
-Shrikhand is the display font, used for the logo and accents. Hanken Grotesk covers everything else.
+Shrikhand is the display font, used for the logo, headings and dish names. Hanken Grotesk covers everything else.
 
 ## Accessibility and performance
 
@@ -184,7 +190,7 @@ Shrikhand is the display font, used for the logo and accents. Hanken Grotesk cov
 | Dishes, prices and locations | `lib/data.ts` |
 | Headline | `components/Hero.tsx` |
 | Other copy, delivery services and footer contacts | `app/page.tsx` |
-| Phone number in the bag | `components/BagProvider.tsx` |
+| Phone number in the bag and team order | `components/BagProvider.tsx`, `components/TeamOrder.tsx` |
 | Colours | `app/globals.css` |
 | Colours and text on the sleeve | `lib/sleeveArt.ts` |
 | Box proportions | `lib/boxGeometry.ts` |

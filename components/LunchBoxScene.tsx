@@ -10,7 +10,7 @@ import { LunchBoxFood } from "./LunchBoxFood";
 
 type Props = { open: boolean; onToggle: () => void };
 
-const REST = { x: 0.86, y: -0.5, z: 0.12 };
+const REST = { x: 0.8, y: -0.32, z: 0.06 };
 const { damp } = THREE.MathUtils;
 
 function LunchBox({ open, onToggle, still }: Props & { still: boolean }) {
@@ -39,13 +39,12 @@ function LunchBox({ open, onToggle, still }: Props & { still: boolean }) {
     };
   }, [parts.aspect]);
 
-  // Wide screens share the canvas with the headline, so the box sits to the right of it.
+  // Wide screens share the canvas with the headline, so the box sits low, on the plate.
   const wide = size.width >= 1024;
   const baseScale = wide
-    ? Math.min(viewport.width * 0.108, viewport.height * 0.172)
+    ? Math.min(viewport.width * 0.1, viewport.height * 0.165)
     : Math.min(viewport.width * 0.185, viewport.height * 0.25);
-  const baseX = wide ? viewport.width * 0.205 : 0;
-  const baseY = wide ? viewport.height * 0.1 : 0;
+  const baseY = wide ? -viewport.height * 0.15 : 0;
 
   useFrame((state, rawDelta) => {
     if (!rig.current || !lid.current) return;
@@ -64,8 +63,8 @@ function LunchBox({ open, onToggle, still }: Props & { still: boolean }) {
     g.rotation.x = damp(g.rotation.x, REST.x + s.x - py * 0.14, 8, dt);
     g.rotation.y = damp(g.rotation.y, REST.y + s.y + px * 0.28, 8, dt);
     g.rotation.z = REST.z;
-    g.position.set(baseX, baseY + Math.sin(t * 1.1) * 0.05 - k * baseScale * 0.95, 0);
-    g.scale.setScalar(baseScale * (1 - k * 0.3));
+    g.position.set(0, baseY + Math.sin(t * 1.1) * 0.05 - k * baseScale * 0.75, 0);
+    g.scale.setScalar(baseScale * (1 - k * 0.36));
 
     lid.current.position.set(0, k * 1.2, -k * 2.1);
     // Tip the lid towards the viewer so the sleeve stays readable above the food.
@@ -117,19 +116,42 @@ function LunchBox({ open, onToggle, still }: Props & { still: boolean }) {
       }}
     >
       <mesh geometry={parts.tray} castShadow receiveShadow>
-        <meshPhysicalMaterial color="#f5ae22" roughness={0.5} clearcoat={0.2} clearcoatRoughness={0.5} side={THREE.DoubleSide} />
+        <meshPhysicalMaterial
+          color="#f5ae22"
+          roughness={0.5}
+          clearcoat={0.2}
+          clearcoatRoughness={0.5}
+          side={THREE.DoubleSide}
+        />
       </mesh>
       <LunchBoxFood />
       <group ref={lid}>
         <mesh geometry={parts.lid} castShadow receiveShadow>
-          <meshPhysicalMaterial color="#fbf1df" roughness={0.55} clearcoat={0.15} clearcoatRoughness={0.6} side={THREE.DoubleSide} />
+          <meshPhysicalMaterial
+            color="#fbf1df"
+            roughness={0.55}
+            clearcoat={0.15}
+            clearcoatRoughness={0.6}
+            side={THREE.DoubleSide}
+          />
         </mesh>
-        <RoundedBox args={[0.8, 0.07, 0.3]} radius={0.034} position={[0, 0.03, HALF_D + 0.06]} castShadow receiveShadow>
+        <RoundedBox
+          args={[0.8, 0.07, 0.3]}
+          radius={0.034}
+          position={[0, 0.03, HALF_D + 0.06]}
+          castShadow
+          receiveShadow
+        >
           <meshStandardMaterial color="#fbf1df" roughness={0.55} />
         </RoundedBox>
         {art && (
           <mesh geometry={parts.sleeve} castShadow receiveShadow>
-            <meshPhysicalMaterial map={art} roughness={0.42} clearcoat={0.3} clearcoatRoughness={0.35} side={THREE.DoubleSide} />
+            <meshPhysicalMaterial
+              map={art}
+              roughness={0.6}
+              envMapIntensity={0.55}
+              side={THREE.DoubleSide}
+            />
           </mesh>
         )}
       </group>
@@ -178,14 +200,30 @@ export default function LunchBoxScene(props: Props) {
       />
       {/* Studio lighting built from panels, so no HDR file has to be downloaded */}
       <Environment resolution={256} frames={1}>
-        <Lightformer intensity={2.2} position={[0, 5, 3]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
-        <Lightformer intensity={1.4} position={[-6, 1, 3]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-        <Lightformer intensity={1.2} color="#ff8a70" position={[6, 0, 2]} rotation-y={-Math.PI / 2} scale={[6, 4, 1]} />
+        <Lightformer
+          intensity={2.2}
+          position={[0, 5, 3]}
+          rotation-x={Math.PI / 2}
+          scale={[8, 4, 1]}
+        />
+        <Lightformer
+          intensity={1.4}
+          position={[-6, 1, 3]}
+          rotation-y={Math.PI / 2}
+          scale={[6, 3, 1]}
+        />
+        <Lightformer
+          intensity={1.2}
+          color="#ff8a70"
+          position={[6, 0, 2]}
+          rotation-y={-Math.PI / 2}
+          scale={[6, 4, 1]}
+        />
       </Environment>
       <LunchBox {...props} still={still} />
       <mesh position={[0, 0, -2.6]} receiveShadow>
         <planeGeometry args={[60, 40]} />
-        <shadowMaterial color="#3a0004" opacity={0.5} />
+        <shadowMaterial color="#3a0004" opacity={0.42} />
       </mesh>
     </Canvas>
   );

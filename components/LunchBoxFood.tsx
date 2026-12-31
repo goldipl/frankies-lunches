@@ -67,12 +67,24 @@ function Burger() {
         <cylinderGeometry args={[0.74, 0.74, 0.08, 64]} />
         <meshStandardMaterial color="#d8261c" roughness={0.35} />
       </mesh>
-      <mesh castShadow receiveShadow geometry={lettuce} position={[0, 0.62, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={lettuce}
+        position={[0, 0.62, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+      >
         <meshStandardMaterial color="#79b52f" roughness={0.6} side={THREE.DoubleSide} />
       </mesh>
       <group position={[0, 0.65, 0]}>
         <mesh castShadow receiveShadow geometry={bun}>
-          <meshPhysicalMaterial color="#d98327" roughness={0.42} clearcoat={0.35} clearcoatRoughness={0.4} side={THREE.DoubleSide} />
+          <meshPhysicalMaterial
+            color="#d98327"
+            roughness={0.42}
+            clearcoat={0.35}
+            clearcoatRoughness={0.4}
+            side={THREE.DoubleSide}
+          />
         </mesh>
         {seeds.map((s, i) => (
           <mesh key={i} position={s.pos} rotation={s.rot} scale={[0.036, 0.014, 0.022]}>
@@ -89,7 +101,11 @@ function Fries() {
   const fries = useMemo(() => {
     const rand = seeded(29);
     return Array.from({ length: 44 }, (_, i) => ({
-      pos: [0.95 + (rand() - 0.5) * 0.5, -0.7 + (i / 44) * 0.75, -0.57 + (rand() - 0.5) * 0.4] as const,
+      pos: [
+        0.95 + (rand() - 0.5) * 0.5,
+        -0.7 + (i / 44) * 0.75,
+        -0.57 + (rand() - 0.5) * 0.4,
+      ] as const,
       rot: [(rand() - 0.5) * 0.5, rand() * Math.PI, (rand() - 0.5) * 0.6] as const,
       len: 0.5 + rand() * 0.3,
       color: ["#f9c64a", "#f3b431", "#ffd569"][i % 3],
@@ -109,7 +125,11 @@ function Salad() {
     return {
       leaf: lettuceGeometry(0.34),
       leaves: Array.from({ length: 16 }, (_, i) => ({
-        pos: [0.95 + (rand() - 0.5) * 0.95, -0.62 + i * 0.026, 0.65 + (rand() - 0.5) * 0.55] as const,
+        pos: [
+          0.95 + (rand() - 0.5) * 0.95,
+          -0.62 + i * 0.026,
+          0.65 + (rand() - 0.5) * 0.55,
+        ] as const,
         rot: [-Math.PI / 2 + (rand() - 0.5) * 1.1, (rand() - 0.5) * 1.1, rand() * 6] as const,
         color: ["#6fae2c", "#8cc63f", "#4f8f24"][i % 3],
       })),

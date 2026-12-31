@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { dishes, formatPrice } from "@/lib/data";
+import { formatPrice, items as catalogue } from "@/lib/data";
 
 type Bag = {
   count: number;
@@ -27,7 +27,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => ({ ...prev, [id]: Math.max(0, (prev[id] ?? 0) + by) }));
 
   const count = Object.values(items).reduce((sum, n) => sum + n, 0);
-  const lines = dishes.filter((d) => items[d.id]);
+  const lines = catalogue.filter((d) => items[d.id]);
   const total = lines.reduce((sum, d) => sum + d.price * items[d.id], 0);
 
   const value = useMemo<Bag>(
@@ -48,7 +48,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
         aria-labelledby="bag-title"
         onClose={() => setIsOpen(false)}
         onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-cream text-ink backdrop:bg-ink/50"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-cream text-ink backdrop:bg-ink/60"
       >
         <div className="flex h-full flex-col p-6 sm:p-8">
           <div className="flex items-center justify-between">
@@ -107,7 +107,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
               </p>
               <a
                 href="tel:+15550100142"
-                className="mt-5 block rounded-full bg-tomato py-4 text-center font-bold text-white hover:bg-tomato-deep"
+                className="mt-5 block rounded-full bg-tomato py-4 text-center font-bold text-white transition-colors hover:bg-tomato-deep"
               >
                 Call to order
               </a>

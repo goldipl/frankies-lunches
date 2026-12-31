@@ -6,11 +6,10 @@ import salmonBowl from "@/assets/images/salmon-bowl.jpg";
 import steakPlate from "@/assets/images/steak-plate.jpg";
 import toastie from "@/assets/images/toastie.jpg";
 
-export type Dish = {
-  id: string;
-  name: string;
+export type Item = { id: string; name: string; price: number };
+
+export type Dish = Item & {
   description: string;
-  price: number;
   image: StaticImageData;
   alt: string;
 };
@@ -65,6 +64,11 @@ export const dishes: Dish[] = [
     alt: "Sliced beef with chili and red onion",
   },
 ];
+
+/** The box shown in the hero. It has no photo, so it stays out of the menu. */
+export const signatureBox: Item = { id: "box", name: "The Frankie Box", price: 13.5 };
+
+export const items: Item[] = [signatureBox, ...dishes];
 
 export const locations = [
   { name: "Market Street", address: "18 Market Street", hours: "Mon to Fri, 10:30 to 15:00" },
